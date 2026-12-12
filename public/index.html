@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>DistribuShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>DistribuShop</h1>
+        <p>Distributed Database E-Commerce System</p>
+    </div>
+    <button id="refresh">Refresh Dashboard</button>
+</header>
+
+<main>
+
+    <div class="section-title">
+        <h2>Dashboard Overview</h2>
+        <p>Monitoring database dan transaksi lintas shard.</p>
+    </div>
+
+    <section class="stats">
+        <div class="card">
+            <span>Total Customers</span>
+            <h2 id="customerCount">-</h2>
+        </div>
+
+        <div class="card">
+            <span>Total Products</span>
+            <h2 id="productCount">-</h2>
+        </div>
+
+        <div class="card">
+            <span>Completed Orders</span>
+            <h2 id="orderCount">-</h2>
+        </div>
+
+        <div class="card">
+            <span>Total Revenue</span>
+            <h2 id="revenue">-</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Database Node Monitoring</h2>
+        <p>Monitoring status PostgreSQL pada setiap shard.</p>
+        <div id="nodes" class="nodes"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Single Shard Query</h2>
+        <p>Mencari pelanggan berdasarkan shard key.</p>
+
+        <form id="searchForm" class="form-row">
+            <input type="number"
+                   id="searchId"
+                   min="1"
+                   value="7"
+                   required>
+            <button type="submit">Cari Customer</button>
+        </form>
+
+        <pre id="searchResult">Belum ada pencarian.</pre>
+    </section>
+
+    <section class="panel">
+        <h2>Customer Database</h2>
+        <p>Scatter-gather query dari seluruh shard.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Shard</th>
+                    </tr>
+                </thead>
+                <tbody id="customerTable"></tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="customerPrev">Previous</button>
+            <span id="customerPage"></span>
+            <button id="customerNext">Next</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Product Catalog</h2>
+        <p>Scatter-gather query dan local join kategori.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Shard</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="productPrev">Previous</button>
+            <span id="productPage"></span>
+            <button id="productNext">Next</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Cross-Shard Aggregation</h2>
+        <p>Agregasi pendapatan dan pesanan seluruh shard.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Shard</th>
+                        <th>Total Orders</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody id="analyticsTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Cross-Shard Checkout (Saga)</h2>
+        <p>Simulasi transaksi dan kompensasi stok.</p>
+
+        <form id="checkoutForm">
+            <div class="checkout-grid">
+                <label>
+                    Customer ID
+                    <input type="number"
+                           id="customerId"
+                           value="7"
+                           min="1"
+                           required>
+                </label>
+
+                <label>
+                    Product ID
+                    <input type="number"
+                           id="productId"
+                           value="8"
+                           min="1"
+                           required>
+                </label>
+
+                <label>
+                    Quantity
+                    <input type="number"
+                           id="quantity"
+                           value="2"
+                           min="1"
+                           required>
+                </label>
+            </div>
+
+            <label class="checkbox">
+                <input type="checkbox" id="simulateFailure">
+                Simulasikan kegagalan setelah reservasi stok
+            </label>
+
+            <div class="form-row">
+                <button id="checkoutButton" type="submit">
+                    Proses Checkout
+                </button>
+
+                <button id="retryButton"
+                        type="button"
+                        class="secondary"
+                        disabled>
+                    Retry Transaksi Terakhir
+                </button>
+            </div>
+        </form>
+
+        <pre id="checkoutResult">Belum ada transaksi.</pre>
+    </section>
+
+</main>
+
+<footer>
+    DistribuShop | Distributed Database Project
+    | PostgreSQL, Docker Compose, Saga Pattern
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
