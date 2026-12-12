@@ -4,3 +4,12 @@ node_modules/
 __pycache__/
 .vscode/
 .DS_Store
+
+# Backup dan konfigurasi lokal
+*.bak
+*.backup
+backups/
+backup/
+.altama-backup*/
+.env.*
+!.env.example
